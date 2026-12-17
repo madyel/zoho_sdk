@@ -12,9 +12,9 @@ Scope richiesto: ZOHOPEOPLE.forms.ALL  (o READ per sola lettura)
 
 from __future__ import annotations
 
+import builtins
 import json
-
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from ..client import ZohoPeopleClient
@@ -41,7 +41,7 @@ class EmployeeAPI:
     ... })
     """
 
-    def __init__(self, client: "ZohoPeopleClient"):
+    def __init__(self, client: ZohoPeopleClient):
         self._client = client
 
     # ------------------------------------------------------------------
@@ -53,10 +53,10 @@ class EmployeeAPI:
         view_name: str = "P_EmployeeView",
         s_index: int = 1,
         rec_limit: int = 200,
-        search_column: Optional[str] = None,
-        search_value: Optional[str] = None,
-        modified_time: Optional[int] = None,
-    ) -> list[dict]:
+        search_column: str | None = None,
+        search_value: str | None = None,
+        modified_time: int | None = None,
+    ) -> list[dict[str, Any]]:
         """
         Recupera i dipendenti da una vista.
 
@@ -100,14 +100,14 @@ class EmployeeAPI:
     def get_all(
         self,
         view_name: str = "P_EmployeeView",
-        **kwargs,
-    ) -> list[dict]:
+        **kwargs: Any,
+    ) -> builtins.list[dict[str, Any]]:
         """
         Auto-paginazione: recupera TUTTI i dipendenti dalla vista.
 
         Attenzione: può generare molte chiamate API per organizzazioni grandi.
         """
-        all_records: list[dict] = []
+        all_records: list[dict[str, Any]] = []
         index = 1
         limit = 200
 
@@ -122,7 +122,7 @@ class EmployeeAPI:
 
         return all_records
 
-    def get_by_email(self, email: str) -> Optional[dict]:
+    def get_by_email(self, email: str) -> dict[str, Any] | None:
         """
         Recupera un dipendente tramite indirizzo email.
 
@@ -137,7 +137,7 @@ class EmployeeAPI:
         )
         return records[0] if records else None
 
-    def get_by_id(self, employee_id: str) -> Optional[dict]:
+    def get_by_id(self, employee_id: str) -> dict[str, Any] | None:
         """
         Recupera un dipendente tramite Employee ID (non erecno).
 
@@ -152,7 +152,7 @@ class EmployeeAPI:
         )
         return records[0] if records else None
 
-    def get_by_record_id(self, record_id: str) -> dict:
+    def get_by_record_id(self, record_id: str) -> dict[str, Any]:
         """
         Recupera un dipendente tramite il suo record ID (erecno / Zoho.ID).
 
@@ -164,7 +164,8 @@ class EmployeeAPI:
         params = {"recordId": record_id}
         result = self._client.get("forms/json/P_Employee/getDataByID", params=params)
         if isinstance(result, dict):
-            return result.get("result", result)
+            found: dict[str, Any] = result.get("result", result)
+            return found
         return {}
 
     # ------------------------------------------------------------------
@@ -173,10 +174,10 @@ class EmployeeAPI:
 
     def create(
         self,
-        data: dict,
+        data: dict[str, Any],
         input_type: str = "json",
         form_link_name: str = "P_Employee",
-    ) -> dict:
+    ) -> dict[str, Any]:
         """
         Crea un nuovo dipendente.
 
@@ -204,10 +205,10 @@ class EmployeeAPI:
     def update(
         self,
         record_id: str,
-        data: dict,
+        data: dict[str, Any],
         input_type: str = "json",
         form_link_name: str = "P_Employee",
-    ) -> dict:
+    ) -> dict[str, Any]:
         """
         Aggiorna un dipendente esistente.
 

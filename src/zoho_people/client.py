@@ -18,12 +18,16 @@ URL routing
 from __future__ import annotations
 
 import time
-from typing import Any, Optional
+from typing import Any
 from urllib.parse import urljoin
 
 import requests
 from requests import Response, Session
 
+from .api.attendance import AttendanceAPI
+from .api.employee import EmployeeAPI
+from .api.leave import LeaveAPI
+from .api.timesheet import TimesheetAPI
 from .auth import ZohoPeopleAuth
 from .exceptions import (
     ZohoPeopleAuthError,
@@ -33,10 +37,6 @@ from .exceptions import (
     ZohoPeopleRateLimitError,
     ZohoPeopleValidationError,
 )
-from .api.employee   import EmployeeAPI
-from .api.attendance import AttendanceAPI
-from .api.timesheet  import TimesheetAPI
-from .api.leave      import LeaveAPI
 
 # Zoho status=1 messages that mean "no data" rather than a real error
 _NO_DATA_PHRASES: tuple[str, ...] = (
@@ -84,10 +84,10 @@ class ZohoPeopleClient:
         self._session.headers.update({"Accept": "application/json"})
 
         # Sub-APIs are instantiated lazily on first access
-        self._employee:   Optional[EmployeeAPI]   = None
-        self._attendance: Optional[AttendanceAPI] = None
-        self._timesheet:  Optional[TimesheetAPI]  = None
-        self._leave:      Optional[LeaveAPI]      = None
+        self._employee:   EmployeeAPI | None   = None
+        self._attendance: AttendanceAPI | None = None
+        self._timesheet:  TimesheetAPI | None  = None
+        self._leave:      LeaveAPI | None      = None
 
     # ------------------------------------------------------------------
     # Sub-API accessors
@@ -140,15 +140,15 @@ class ZohoPeopleClient:
     # HTTP helpers
     # ------------------------------------------------------------------
 
-    def get(self, path: str, params: Optional[dict] = None) -> Any:
+    def get(self, path: str, params: dict[str, Any] | None = None) -> Any:
         """HTTP GET with automatic auth and retry."""
         return self._request("GET", path, params=params)
 
     def post(
         self,
         path: str,
-        params: Optional[dict] = None,
-        data: Optional[dict] = None,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
     ) -> Any:
         """HTTP POST with automatic auth and retry."""
         return self._request("POST", path, params=params, data=data)
@@ -161,8 +161,8 @@ class ZohoPeopleClient:
         self,
         method: str,
         path: str,
-        params: Optional[dict] = None,
-        data: Optional[dict] = None,
+        params: dict[str, Any] | None = None,
+        data: dict[str, Any] | None = None,
     ) -> Any:
         url      = self.build_url(path)
         attempts = 0
@@ -268,7 +268,7 @@ class ZohoPeopleClient:
     # Context manager
     # ------------------------------------------------------------------
 
-    def __enter__(self) -> "ZohoPeopleClient":
+    def __enter__(self) -> ZohoPeopleClient:
         return self
 
     def __exit__(self, *_: Any) -> None:

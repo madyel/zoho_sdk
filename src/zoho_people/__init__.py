@@ -28,11 +28,11 @@ Quick start::
     )
 """
 from ._version import __version__
-from .auth       import ZohoPeopleAuth
-from .client     import ZohoPeopleClient
+from .auth import ZohoPeopleAuth
+from .client import ZohoPeopleClient
 from .exceptions import (
-    ZohoPeopleError,
     ZohoPeopleAuthError,
+    ZohoPeopleError,
     ZohoPeopleNotFoundError,
     ZohoPeoplePermissionError,
     ZohoPeopleRateLimitError,

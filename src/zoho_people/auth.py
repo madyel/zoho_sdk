@@ -22,7 +22,7 @@ from __future__ import annotations
 import os
 import time
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Any
 
 import requests
 
@@ -74,10 +74,10 @@ class ZohoPeopleAuth:
         Defaults to ``US``.
     """
 
-    client_id:     Optional[str] = None
-    client_secret: Optional[str] = None
-    refresh_token: Optional[str] = None
-    access_token:  Optional[str] = None
+    client_id:     str | None = None
+    client_secret: str | None = None
+    refresh_token: str | None = None
+    access_token:  str | None = None
     data_centre:   str           = "US"
 
     _token_expiry: float = field(default=0.0, init=False, repr=False)
@@ -126,7 +126,7 @@ class ZohoPeopleAuth:
         self._token_expiry = 0.0
 
     @classmethod
-    def from_env(cls) -> "ZohoPeopleAuth":
+    def from_env(cls) -> ZohoPeopleAuth:
         """
         Build :class:`ZohoPeopleAuth` from environment variables.
 
@@ -139,7 +139,7 @@ class ZohoPeopleAuth:
         ZohoPeopleAuthError
             If neither an access token nor full refresh credentials are set.
         """
-        kwargs: dict = {"data_centre": os.getenv("ZOHO_DATA_CENTRE", "US").upper()}
+        kwargs: dict[str, Any] = {"data_centre": os.getenv("ZOHO_DATA_CENTRE", "US").upper()}
         mapping = {
             "ZOHO_CLIENT_ID":           "client_id",
             "ZOHO_CLIENT_SECRET":       "client_secret",

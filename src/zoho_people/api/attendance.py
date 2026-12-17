@@ -20,7 +20,7 @@ Scope required: ``ZOHOPEOPLE.attendance.ALL``
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from ..client import ZohoPeopleClient
@@ -54,7 +54,7 @@ class AttendanceAPI:
         )
     """
 
-    def __init__(self, client: "ZohoPeopleClient") -> None:
+    def __init__(self, client: ZohoPeopleClient) -> None:
         self._client = client
 
     # ------------------------------------------------------------------
@@ -64,11 +64,11 @@ class AttendanceAPI:
     def checkin(
         self,
         checkin: str,
-        checkout: Optional[str] = None,
+        checkout: str | None = None,
         *,
-        emp_id: Optional[str] = None,
-        email_id: Optional[str] = None,
-        map_id: Optional[str] = None,
+        emp_id: str | None = None,
+        email_id: str | None = None,
+        map_id: str | None = None,
         date_format: str = CHECKIN_DATE_FORMAT,
     ) -> dict[str, Any]:
         """
@@ -102,19 +102,24 @@ class AttendanceAPI:
         if not any([emp_id, email_id, map_id]):
             raise ValueError("At least one of emp_id, email_id, or map_id is required.")
         data: dict[str, Any] = {"dateFormat": date_format, "checkIn": checkin}
-        if checkout:  data["checkOut"] = checkout
-        if emp_id:    data["empId"]    = emp_id
-        if email_id:  data["emailId"]  = email_id
-        if map_id:    data["mapId"]    = map_id
-        return self._client.post("attendance", data=data)
+        if checkout:
+            data["checkOut"] = checkout
+        if emp_id:
+            data["empId"]    = emp_id
+        if email_id:
+            data["emailId"]  = email_id
+        if map_id:
+            data["mapId"]    = map_id
+        response: dict[str, Any] = self._client.post("attendance", data=data)
+        return response
 
     def checkout(
         self,
         checkout: str,
         *,
-        emp_id: Optional[str] = None,
-        email_id: Optional[str] = None,
-        map_id: Optional[str] = None,
+        emp_id: str | None = None,
+        email_id: str | None = None,
+        map_id: str | None = None,
         date_format: str = CHECKIN_DATE_FORMAT,
     ) -> dict[str, Any]:
         """
@@ -128,10 +133,14 @@ class AttendanceAPI:
         if not any([emp_id, email_id, map_id]):
             raise ValueError("At least one of emp_id, email_id, or map_id is required.")
         data: dict[str, Any] = {"dateFormat": date_format, "checkOut": checkout}
-        if emp_id:    data["empId"]   = emp_id
-        if email_id:  data["emailId"] = email_id
-        if map_id:    data["mapId"]   = map_id
-        return self._client.post("attendance", data=data)
+        if emp_id:
+            data["empId"]   = emp_id
+        if email_id:
+            data["emailId"] = email_id
+        if map_id:
+            data["mapId"]   = map_id
+        response: dict[str, Any] = self._client.post("attendance", data=data)
+        return response
 
     # ------------------------------------------------------------------
     # Bulk import
@@ -179,10 +188,10 @@ class AttendanceAPI:
         start_date: str,
         end_date: str,
         *,
-        emp_id: Optional[str] = None,
-        email_id: Optional[str] = None,
-        map_id: Optional[str] = None,
-        date_format: Optional[str] = None,
+        emp_id: str | None = None,
+        email_id: str | None = None,
+        map_id: str | None = None,
+        date_format: str | None = None,
         start_index: int = 0,
     ) -> list[dict[str, Any]]:
         """
@@ -212,10 +221,14 @@ class AttendanceAPI:
             "edate":      end_date,
             "startIndex": start_index,
         }
-        if emp_id:      params["empId"]      = emp_id
-        if email_id:    params["emailId"]    = email_id
-        if map_id:      params["mapId"]      = map_id
-        if date_format: params["dateFormat"] = date_format
+        if emp_id:
+            params["empId"]      = emp_id
+        if email_id:
+            params["emailId"]    = email_id
+        if map_id:
+            params["mapId"]      = map_id
+        if date_format:
+            params["dateFormat"] = date_format
 
         result = self._client.get("attendance/getUserReport", params=params)
         if isinstance(result, list):
@@ -226,11 +239,11 @@ class AttendanceAPI:
         self,
         date: str,
         *,
-        emp_id: Optional[str] = None,
-        email_id: Optional[str] = None,
-        erecno: Optional[str] = None,
-        map_id: Optional[str] = None,
-        date_format: Optional[str] = None,
+        emp_id: str | None = None,
+        email_id: str | None = None,
+        erecno: str | None = None,
+        map_id: str | None = None,
+        date_format: str | None = None,
     ) -> list[dict[str, Any]]:
         """
         Retrieve individual clock events (in/out timestamps) for a single day.
@@ -246,11 +259,16 @@ class AttendanceAPI:
             Clock entries with timestamps and metadata.
         """
         params: dict[str, Any] = {"date": date}
-        if emp_id:      params["empId"]      = emp_id
-        if email_id:    params["emailId"]    = email_id
-        if erecno:      params["erecno"]     = erecno
-        if map_id:      params["mapId"]      = map_id
-        if date_format: params["dateFormat"] = date_format
+        if emp_id:
+            params["empId"]      = emp_id
+        if email_id:
+            params["emailId"]    = email_id
+        if erecno:
+            params["erecno"]     = erecno
+        if map_id:
+            params["mapId"]      = map_id
+        if date_format:
+            params["dateFormat"] = date_format
 
         result = self._client.get("attendance/getAttendanceEntries", params=params)
         if isinstance(result, list):
@@ -266,9 +284,9 @@ class AttendanceAPI:
         start_date: str,
         end_date: str,
         *,
-        emp_id: Optional[str] = None,
-        email_id: Optional[str] = None,
-        map_id: Optional[str] = None,
+        emp_id: str | None = None,
+        email_id: str | None = None,
+        map_id: str | None = None,
     ) -> dict[str, Any]:
         """
         Retrieve the shift configuration for an employee over a period.
@@ -286,9 +304,12 @@ class AttendanceAPI:
             Shift details: name, start/end times, weekends, public holidays.
         """
         params: dict[str, Any] = {"sdate": start_date, "edate": end_date}
-        if emp_id:    params["empId"]   = emp_id
-        if email_id:  params["emailId"] = email_id
-        if map_id:    params["mapId"]   = map_id
+        if emp_id:
+            params["empId"]   = emp_id
+        if email_id:
+            params["emailId"] = email_id
+        if map_id:
+            params["mapId"]   = map_id
 
         result = self._client.get("attendance/getShiftConfiguration", params=params)
         return result if isinstance(result, dict) else {}

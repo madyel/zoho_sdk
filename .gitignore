@@ -15,5 +15,6 @@ venv/
 .DS_Store
 Thumbs.db
 src/*.egg-info/
-.github/
 docs/_build/
+TODO.md
+backup-zoho-tools.ps1

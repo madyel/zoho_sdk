@@ -20,7 +20,7 @@ We pledge to make participation in our project a harassment-free experience for 
 ## Enforcement
 
 Instances of abusive behaviour may be reported to the project maintainer at
-[GitHub Security Advisories](https://github.com/madyel83/zoho-people-sdk/security/advisories/new).
+[GitHub Security Advisories](https://github.com/madyel/zoho_sdk/security/advisories/new).
 
 ## Attribution
 

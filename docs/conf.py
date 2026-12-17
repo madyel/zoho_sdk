@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 project   = "zoho-people-sdk"
 author    = "madyel83"
 copyright = "2026, madyel83"
-release   = "0.1.0"
+release   = "0.1.1"
 version   = "0.1"
 
 # ---------------------------------------------------------------------------
@@ -54,13 +54,13 @@ html_title = "zoho-people-sdk"
 html_theme_options = {
     "sidebar_hide_name": False,
     "navigation_with_keys": True,
-    "source_repository": "https://github.com/madyel83/zoho-people-sdk/",
+    "source_repository": "https://github.com/madyel/zoho_sdk/",
     "source_branch": "main",
     "source_directory": "docs/",
     "footer_icons": [
         {
             "name": "GitHub",
-            "url": "https://github.com/madyel83/zoho-people-sdk",
+            "url": "https://github.com/madyel/zoho_sdk",
             "html": """
                 <svg stroke="currentColor" fill="currentColor" stroke-width="0"
                     viewBox="0 0 16 16" height="1em" width="1em">
