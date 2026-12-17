@@ -8,9 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.1] - 2026-12-17
 
 ### Added
-- GitHub Actions CI: tests on Python 3.10 / 3.11 / 3.12 and package build check
+- GitHub Actions CI: ruff and mypy (strict), tests on Python 3.10 / 3.11 / 3.12, package build check
 
 ### Changed
+- Code passes `ruff check` and `mypy --strict`; annotations inside classes that define a `list` method now use `builtins.list`
 - README rewritten: unofficial disclaimer, credential setup guide, API overview and troubleshooting
 - Project URLs now point to https://github.com/madyel/zoho_sdk
 - Package version is read from `zoho_people._version`

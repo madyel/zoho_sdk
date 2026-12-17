@@ -21,7 +21,8 @@ Rate limit: 20–50 req/min a seconda dell'endpoint.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Optional
+import builtins
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from ..client import ZohoPeopleClient
@@ -60,7 +61,7 @@ class TimesheetAPI:
     ... )
     """
 
-    def __init__(self, client: "ZohoPeopleClient"):
+    def __init__(self, client: ZohoPeopleClient):
         self._client = client
 
     # ------------------------------------------------------------------
@@ -70,14 +71,14 @@ class TimesheetAPI:
     def list(
         self,
         user: str,
-        from_date: Optional[str] = None,
-        to_date: Optional[str] = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
         approval_status: str = "all",
         employee_status: str = "users",
-        date_format: Optional[str] = None,
+        date_format: str | None = None,
         s_index: int = 0,
         limit: int = 200,
-    ) -> list[dict]:
+    ) -> list[dict[str, Any]]:
         """
         Recupera la lista dei timesheet.
 
@@ -121,11 +122,11 @@ class TimesheetAPI:
         result = self._client.get("timetracker/gettimesheet", params=params)
         return result.get("result", []) if isinstance(result, dict) else []
 
-    def get_all(self, user: str, **kwargs) -> list[dict]:
+    def get_all(self, user: str, **kwargs: Any) -> builtins.list[dict[str, Any]]:
         """
         Auto-paginazione: recupera TUTTI i timesheet dell'utente.
         """
-        all_sheets: list[dict] = []
+        all_sheets: list[dict[str, Any]] = []
         index = 0
         limit = 200
 
@@ -140,7 +141,7 @@ class TimesheetAPI:
 
         return all_sheets
 
-    def get_detail(self, timesheet_id: str) -> dict:
+    def get_detail(self, timesheet_id: str) -> dict[str, Any]:
         """
         Recupera il dettaglio di un timesheet (time log inclusi).
 
@@ -168,14 +169,14 @@ class TimesheetAPI:
         name: str,
         from_date: str,
         to_date: str,
-        description: Optional[str] = None,
+        description: str | None = None,
         billable_status: str = "all",
         job_id: str = "all",
         project_id: str = "all",
         client_id: str = "all",
         send_for_approval: bool = False,
-        date_format: Optional[str] = None,
-    ) -> dict:
+        date_format: str | None = None,
+    ) -> dict[str, Any]:
         """
         Crea un nuovo timesheet.
 
@@ -223,10 +224,10 @@ class TimesheetAPI:
     def modify(
         self,
         timesheet_id: str,
-        name: Optional[str] = None,
-        description: Optional[str] = None,
-        send_for_approval: Optional[bool] = None,
-    ) -> dict:
+        name: str | None = None,
+        description: str | None = None,
+        send_for_approval: bool | None = None,
+    ) -> dict[str, Any]:
         """
         Modifica un timesheet esistente o lo invia per approvazione.
 
@@ -248,7 +249,7 @@ class TimesheetAPI:
         result = self._client.post("timetracker/modifytimesheet", data=params)
         return result.get("result", result) if isinstance(result, dict) else {}
 
-    def delete(self, timesheet_id: str) -> dict:
+    def delete(self, timesheet_id: str) -> dict[str, Any]:
         """
         Elimina un timesheet.
 
@@ -265,10 +266,10 @@ class TimesheetAPI:
         self,
         timesheet_id: str,
         approval_status: str = "approved",
-        time_logs: Optional[dict] = None,
-        comments: Optional[str] = None,
+        time_logs: dict[str, Any] | None = None,
+        comments: str | None = None,
         all_levels: bool = False,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """
         Approva o rifiuta un timesheet (e opzionalmente i suoi time log).
 
@@ -310,7 +311,7 @@ class TimesheetAPI:
     # Time Log – lettura
     # ------------------------------------------------------------------
 
-    def get_timelog(self, timelog_id: str) -> dict:
+    def get_timelog(self, timelog_id: str) -> dict[str, Any]:
         """
         Recupera il dettaglio di un singolo time log.
 
@@ -333,12 +334,12 @@ class TimesheetAPI:
         user: str,
         work_date: str,
         hours: str,
-        job_id: Optional[str] = None,
-        job_name: Optional[str] = None,
+        job_id: str | None = None,
+        job_name: str | None = None,
         billing_status: str = "Billable",
-        work_item: Optional[str] = None,
-        description: Optional[str] = None,
-    ) -> dict:
+        work_item: str | None = None,
+        description: str | None = None,
+    ) -> dict[str, Any]:
         """
         Aggiunge un time log a un timesheet.
 
@@ -390,11 +391,11 @@ class TimesheetAPI:
     def edit_timelog(
         self,
         timelog_id: str,
-        hours: Optional[str] = None,
-        work_date: Optional[str] = None,
-        billing_status: Optional[str] = None,
-        description: Optional[str] = None,
-    ) -> dict:
+        hours: str | None = None,
+        work_date: str | None = None,
+        billing_status: str | None = None,
+        description: str | None = None,
+    ) -> dict[str, Any]:
         """
         Modifica un time log esistente.
 
@@ -416,7 +417,7 @@ class TimesheetAPI:
         result = self._client.post("timetracker/edittimelog", data=params)
         return result.get("result", result) if isinstance(result, dict) else {}
 
-    def delete_timelog(self, timelog_id: str) -> dict:
+    def delete_timelog(self, timelog_id: str) -> dict[str, Any]:
         """
         Elimina un time log.
 
@@ -438,8 +439,8 @@ class TimesheetAPI:
         user: str,
         from_date: str,
         to_date: str,
-        date_format: Optional[str] = None,
-    ) -> list[dict]:
+        date_format: str | None = None,
+    ) -> builtins.list[dict[str, Any]]:
         """
         Recupera il report payroll (ore ordinarie, straordinari, ferie retribuite).
 
@@ -468,7 +469,7 @@ class TimesheetAPI:
         result = self._client.get("timetracker/getpayrollreport", params=params)
         return result.get("result", []) if isinstance(result, dict) else []
 
-    def get_settings(self) -> dict:
+    def get_settings(self) -> dict[str, Any]:
         """
         Recupera le impostazioni generali del time tracker.
 
@@ -482,11 +483,11 @@ class TimesheetAPI:
 
     def get_jobs(
         self,
-        assigned_to: Optional[str] = None,
+        assigned_to: str | None = None,
         job_status: str = "in-progress",
         s_index: int = 0,
         limit: int = 200,
-    ) -> list[dict]:
+    ) -> builtins.list[dict[str, Any]]:
         """
         Recupera la lista dei job disponibili.
 

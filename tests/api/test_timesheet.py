@@ -4,8 +4,9 @@ Run with: pytest tests/
 """
 from __future__ import annotations
 
+from unittest.mock import patch
+
 import pytest
-from unittest.mock import MagicMock, patch
 
 
 @pytest.fixture

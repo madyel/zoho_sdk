@@ -16,8 +16,9 @@ Scope required: ``ZOHOPEOPLE.leave.ALL``
 """
 from __future__ import annotations
 
+import builtins
 import json
-from typing import TYPE_CHECKING, Any, Optional
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from ..client import ZohoPeopleClient
@@ -54,7 +55,7 @@ class LeaveAPI:
         )
     """
 
-    def __init__(self, client: "ZohoPeopleClient") -> None:
+    def __init__(self, client: ZohoPeopleClient) -> None:
         self._client = client
 
     # ------------------------------------------------------------------
@@ -63,11 +64,11 @@ class LeaveAPI:
 
     def list(
         self,
-        from_date: Optional[str] = None,
-        to_date: Optional[str] = None,
-        approval_status: Optional[str] = None,
-        emp_id: Optional[str] = None,
-        leave_type: Optional[str] = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
+        approval_status: str | None = None,
+        emp_id: str | None = None,
+        leave_type: str | None = None,
         s_index: int = 1,
         rec_limit: int = 200,
     ) -> dict[str, Any]:
@@ -100,11 +101,16 @@ class LeaveAPI:
             "sIndex":    s_index,
             "rec_limit": min(rec_limit, 200),
         }
-        if from_date:       params["from"]           = from_date
-        if to_date:         params["to"]             = to_date
-        if approval_status: params["approvalStatus"] = approval_status
-        if emp_id:          params["empId"]          = emp_id
-        if leave_type:      params["leaveType"]      = leave_type
+        if from_date:
+            params["from"]           = from_date
+        if to_date:
+            params["to"]             = to_date
+        if approval_status:
+            params["approvalStatus"] = approval_status
+        if emp_id:
+            params["empId"]          = emp_id
+        if leave_type:
+            params["leaveType"]      = leave_type
 
         result = self._client.get("forms/leave/getRecords", params=params)
         return result if isinstance(result, dict) else {}
@@ -126,9 +132,9 @@ class LeaveAPI:
 
     def get_balance(
         self,
-        emp_ids: Optional[list[str]] = None,
-        from_date: Optional[str] = None,
-        to_date: Optional[str] = None,
+        emp_ids: builtins.list[str] | None = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
     ) -> dict[str, Any]:
         """
         Retrieve leave balance and booked days per leave type (up to 30 employees).
@@ -143,9 +149,12 @@ class LeaveAPI:
             Period end date.
         """
         params: dict[str, Any] = {}
-        if emp_ids:   params["empId"]    = ",".join(emp_ids)
-        if from_date: params["fromDate"] = from_date
-        if to_date:   params["toDate"]   = to_date
+        if emp_ids:
+            params["empId"]    = ",".join(emp_ids)
+        if from_date:
+            params["fromDate"] = from_date
+        if to_date:
+            params["toDate"]   = to_date
 
         result = self._client.get(
             "v2/leavetracker/reports/bookedAndBalance", params=params
@@ -154,8 +163,8 @@ class LeaveAPI:
 
     def get_pending(
         self,
-        from_date: Optional[str] = None,
-        to_date: Optional[str] = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
         data_select: str = "MINE",
     ) -> dict[str, Any]:
         """
@@ -179,8 +188,8 @@ class LeaveAPI:
 
     def get_approved_and_pending(
         self,
-        from_date: Optional[str] = None,
-        to_date: Optional[str] = None,
+        from_date: str | None = None,
+        to_date: str | None = None,
         data_select: str = "MINE",
     ) -> dict[str, Any]:
         """
@@ -207,10 +216,10 @@ class LeaveAPI:
         leave_type_id: str,
         from_date: str,
         to_date: str,
-        reason: Optional[str] = None,
-        emp_id: Optional[str] = None,
-        from_session: Optional[int] = None,
-        to_session: Optional[int] = None,
+        reason: str | None = None,
+        emp_id: str | None = None,
+        from_session: int | None = None,
+        to_session: int | None = None,
     ) -> dict[str, Any]:
         """
         Submit a leave request.
@@ -242,10 +251,14 @@ class LeaveAPI:
             "from":        from_date,
             "to":          to_date,
         }
-        if reason:                   payload["reason"]      = reason
-        if emp_id:                   payload["empId"]       = emp_id
-        if from_session is not None: payload["fromSession"] = from_session
-        if to_session   is not None: payload["toSession"]   = to_session
+        if reason:
+            payload["reason"]      = reason
+        if emp_id:
+            payload["empId"]       = emp_id
+        if from_session is not None:
+            payload["fromSession"] = from_session
+        if to_session   is not None:
+            payload["toSession"]   = to_session
 
         result = self._client.post(
             "forms/leave/addLeave",
@@ -265,7 +278,7 @@ class LeaveAPI:
         self,
         record_id: str,
         status: str = "Approved",
-        comments: Optional[str] = None,
+        comments: str | None = None,
     ) -> dict[str, Any]:
         """
         Approve or reject a leave request.
@@ -280,14 +293,16 @@ class LeaveAPI:
             Optional approval / rejection comment.
         """
         data: dict[str, Any] = {"recordId": record_id, "status": status}
-        if comments: data["comments"] = comments
+        if comments:
+            data["comments"] = comments
         result = self._client.post("forms/leave/approveLeave", data=data)
         return result if isinstance(result, dict) else {}
 
-    def cancel(self, record_id: str, reason: Optional[str] = None) -> dict[str, Any]:
+    def cancel(self, record_id: str, reason: str | None = None) -> dict[str, Any]:
         """Cancel a leave request."""
         data: dict[str, Any] = {"recordId": record_id}
-        if reason: data["reason"] = reason
+        if reason:
+            data["reason"] = reason
         result = self._client.post("forms/leave/cancelLeave", data=data)
         return result if isinstance(result, dict) else {}
 
@@ -297,9 +312,9 @@ class LeaveAPI:
 
     def _get_v2_records(
         self,
-        statuses: list[str],
-        from_date: Optional[str],
-        to_date: Optional[str],
+        statuses: builtins.list[str],
+        from_date: str | None,
+        to_date: str | None,
         data_select: str,
     ) -> dict[str, Any]:
         """Fetch leave records from the v2 endpoint with a status filter."""
@@ -308,8 +323,10 @@ class LeaveAPI:
             "dataSelect":     data_select,
             "limit":          200,
         }
-        if from_date: params["from"] = from_date
-        if to_date:   params["to"]   = to_date
+        if from_date:
+            params["from"] = from_date
+        if to_date:
+            params["to"]   = to_date
 
         try:
             result = self._client.get("v2/leavetracker/leaves/records", params=params)

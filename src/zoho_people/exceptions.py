@@ -1,7 +1,7 @@
 """Typed exceptions for Zoho People SDK."""
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
 
 class ZohoPeopleError(Exception):
@@ -11,9 +11,9 @@ class ZohoPeopleError(Exception):
         self,
         message: str,
         *,
-        status_code: Optional[int] = None,
-        error_code: Optional[int] = None,
-        details: Optional[dict[str, Any]] = None,
+        status_code: int | None = None,
+        error_code: int | None = None,
+        details: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(message)
         self.message     = message
