@@ -13,8 +13,9 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 project   = "zoho-people-sdk"
 author    = "madyel83"
 copyright = "2026, madyel83"
-release   = "0.1.1"
-version   = "0.1"
+from zoho_people._version import __version__ as release  # noqa: E402
+
+version   = ".".join(release.split(".")[:2])
 
 # ---------------------------------------------------------------------------
 # Extensions
