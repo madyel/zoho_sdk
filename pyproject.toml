@@ -49,9 +49,6 @@ dev = [
     "types-requests",
 ]
 
-[project.scripts]
-zoho-people = "zoho_people.cli:main"
-
 [project.urls]
 Homepage    = "https://github.com/madyel/zoho_sdk"
 Repository  = "https://github.com/madyel/zoho_sdk"
