@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - GitHub Actions CI: ruff and mypy (strict), tests on Python 3.10 / 3.11 / 3.12, package build check
+- Documentation published on GitHub Pages in English and Italian: https://madyel.github.io/zoho_sdk/ (linked from the PyPI page)
 
 ### Changed
 - Code passes `ruff check` and `mypy --strict`; annotations inside classes that define a `list` method now use `builtins.list`
