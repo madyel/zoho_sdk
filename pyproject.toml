@@ -49,6 +49,7 @@ dev = [
 
 [project.urls]
 Homepage    = "https://github.com/madyel/zoho_sdk"
+Documentation = "https://madyel.github.io/zoho_sdk/"
 Repository  = "https://github.com/madyel/zoho_sdk"
 Issues      = "https://github.com/madyel/zoho_sdk/issues"
 Changelog   = "https://github.com/madyel/zoho_sdk/blob/main/CHANGELOG.md"
