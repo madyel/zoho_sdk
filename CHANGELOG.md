@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-17
+
+### Changed
+- README rewritten: unofficial disclaimer, credential setup guide, API overview and troubleshooting
+- Project URLs now point to https://github.com/madyel/zoho_sdk
+- Package version is read from `zoho_people._version`
+
+### Removed
+- Placeholder author email from package metadata
+
 ## [0.1.0] - 2026-04-27
 
 ### Added
