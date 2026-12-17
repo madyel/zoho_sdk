@@ -15,5 +15,4 @@ venv/
 .DS_Store
 Thumbs.db
 src/*.egg-info/
-.github/
 docs/_build/

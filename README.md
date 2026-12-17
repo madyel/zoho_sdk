@@ -1,5 +1,6 @@
 # zoho-people-sdk
 
+[![CI](https://github.com/madyel/zoho_sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/madyel/zoho_sdk/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/zoho-people-sdk)](https://pypi.org/project/zoho-people-sdk/)
 [![Python](https://img.shields.io/pypi/pyversions/zoho-people-sdk)](https://pypi.org/project/zoho-people-sdk/)
 [![Docs](https://readthedocs.org/projects/zoho-sdk-people/badge/?version=latest)](https://zoho-sdk-people.readthedocs.io/en/latest/)

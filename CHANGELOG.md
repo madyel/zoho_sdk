@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.1] - 2026-12-17
 
+### Added
+- GitHub Actions CI: tests on Python 3.10 / 3.11 / 3.12 and package build check
+
 ### Changed
 - README rewritten: unofficial disclaimer, credential setup guide, API overview and troubleshooting
 - Project URLs now point to https://github.com/madyel/zoho_sdk
