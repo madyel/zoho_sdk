@@ -16,3 +16,5 @@ venv/
 Thumbs.db
 src/*.egg-info/
 docs/_build/
+TODO.md
+backup-zoho-tools.ps1
