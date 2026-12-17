@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - Placeholder author email from package metadata
 - `zoho-people` console command and `python -m zoho_people` entry point: they ran a local `main.py` script that is not part of the package
+- `termcolor` and `python-dotenv` dependencies, which the library does not use
 
 ## [0.1.0] - 2026-04-27
 
